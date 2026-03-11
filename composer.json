@@ -6,5 +6,13 @@
             "PawelSlowik\\DoctrineActiveRecord\\": "src/"
         }
     },
-    "require": {}
+    "require": {
+        "php": "^8.5",
+        "ext-pdo_mysql": "*",
+        "doctrine/orm": "^3.6",
+        "symfony/cache": "^6.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
 }
