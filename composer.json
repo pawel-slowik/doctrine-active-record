@@ -1,0 +1,10 @@
+{
+    "name": "pawel-slowik/doctrine-active-record",
+    "license": "Unlicense",
+    "autoload": {
+        "psr-4": {
+            "PawelSlowik\\DoctrineActiveRecord\\": "src/"
+        }
+    },
+    "require": {}
+}

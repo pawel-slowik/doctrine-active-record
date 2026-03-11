@@ -1,0 +1,24 @@
+services:
+
+  php:
+    build:
+      context: .
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      DB_URL: mysql://dev_user:dev_password@sql/dev_db
+    volumes:
+      - .:/app
+
+  sql:
+    image: mariadb:10.5
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+    environment:
+      - MYSQL_RANDOM_ROOT_PASSWORD=1
+      - MYSQL_DATABASE=dev_db
+      - MYSQL_USER=dev_user
+      - MYSQL_PASSWORD=dev_password
+    ports:
+      - 3306:3306
