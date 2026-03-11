@@ -7,8 +7,10 @@ require __DIR__ . '/vendor/autoload.php';
 use PawelSlowik\DoctrineActiveRecord\EntityManagerFactory;
 use PawelSlowik\DoctrineActiveRecord\Post;
 
-$post = new Post(subject: "Frist psot", body: "It works!");
+$post1 = new Post(subject: "Frist psot", body: "It works!");
+$post2 = new Post(subject: "Behold!", body: "I have implemented Active Record using Doctrine.");
 
-$entityManager = EntityManagerFactory::create();
-$entityManager->persist($post);
-$entityManager->flush();
+$post1->save();
+$post2->save();
+
+var_dump(Post::getAllSubjects());

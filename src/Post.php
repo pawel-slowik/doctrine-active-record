@@ -8,7 +8,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: "posts")]
-class Post
+class Post extends ActiveRecord
 {
     #[ORM\Id]
     #[ORM\Column(type: "integer")]
@@ -25,5 +25,11 @@ class Post
     {
         $this->subject = $subject;
         $this->body = $body;
+    }
+
+    public static function getAllSubjects(): array
+    {
+        $qb = self::getSqlQueryBuilder();
+        return $qb->select('subject')->from('posts')->fetchAllAssociative();
     }
 }
